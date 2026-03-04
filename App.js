@@ -1,10 +1,39 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, Button, TextInput } from 'react-native';
+import { useState } from 'react';
 
 export default function App() {
+
+  const [tempC, setTempC] = useState ('')
+  const [resF, setResF] = useState ('')
+
+  function conversaoTemp(){
+
+  parseFloat(tempC.replace(',','.'))
+
+  var conversao = (tempC*1.8)+32
+
+  setResF(conversao.toFixed(1))
+  }
+  
   return (
     <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
+      <Text>O Conversor de Temperatura (Real/Decimal)</Text>
+      <Text>Digite a temperatura atual:</Text>
+      <TextInput
+      placeholder='Em Graus Celsius'
+      value={tempC}
+      onChangeText={setTempC}
+      keyboardType='decimal-pad'
+      />
+      <Button
+      color='#ff4444'
+      onPress={conversaoTemp}
+      title='Converter'
+      />
+      <Text>
+      Valor convertido em Fahrenheit = {resF} °F
+      </Text>
       <StatusBar style="auto" />
     </View>
   );
